@@ -1,0 +1,66 @@
+.answer-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  animation: answer-overlay-in 250ms var(--ease-bounce);
+}
+
+@keyframes answer-overlay-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.answer-overlay-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-bg);
+  font-size: 22px;
+  color: var(--color-grey);
+}
+
+.answer-overlay-title {
+  font-size: 32px;
+  line-height: 0.95;
+  margin-bottom: 2px;
+}
+
+.answer-overlay-correct .answer-overlay-title {
+  color: var(--color-green-dark);
+}
+
+.answer-overlay-wrong .answer-overlay-title {
+  color: var(--color-coral-dark);
+}
+
+.answer-overlay-explanation {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-charcoal);
+  max-width: 340px;
+  line-height: 1.2;
+}
+
+.answer-overlay .btn-3d {
+  margin-top: var(--space-2);
+  min-width: 200px;
+}

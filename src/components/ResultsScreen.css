@@ -1,0 +1,64 @@
+.results-screen {
+  padding: var(--space-5) var(--space-3);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.results-tag {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-grey);
+}
+
+.results-score {
+  font-size: 64px;
+  line-height: 1;
+  color: var(--color-green-dark);
+}
+
+.results-message {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  max-width: 320px;
+}
+
+.results-badge {
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--color-gold-dark);
+}
+
+.results-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 320px;
+  margin-top: var(--space-3);
+}
+
+.results-actions .btn-3d {
+  width: 100%;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 480px) {
+  .results-screen {
+    padding: 16px;
+  }
+}

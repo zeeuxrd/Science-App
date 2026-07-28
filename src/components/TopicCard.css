@@ -1,0 +1,149 @@
+.topic-card {
+  background: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-3) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-1);
+  box-shadow: 0 5px 0 var(--color-border);
+  transition: transform 100ms var(--ease-bounce), box-shadow 100ms var(--ease-bounce);
+}
+
+.topic-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--color-border);
+}
+
+.topic-card:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--color-border);
+}
+
+.topic-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.topic-card-mascot {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topic-card-icon-image {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.topic-mini-shape {
+  width: 54px;
+  height: 54px;
+
+  display: inline-block;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.topic-mini-shape-blob {
+  border-radius: 45% 45% 42% 42% / 55% 55% 45% 45%;
+}
+
+.topic-mini-shape-star {
+  clip-path: polygon(
+    50% 0%,
+    63% 35%,
+    100% 38%,
+    72% 60%,
+    82% 96%,
+    50% 76%,
+    18% 96%,
+    28% 60%,
+    0% 38%,
+    37% 35%
+  );
+}
+
+.topic-card-title {
+  font-size: 20px;
+  margin-top: 4px;
+}
+
+.topic-card-status {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-grey);
+}
+
+/* Pastel Pink Card (Animals) */
+.topic-card-pink {
+  background: #fff0f5;
+  border-color: #ffb6c1;
+  box-shadow: 0 5px 0 #ffa4b4;
+}
+.topic-card-pink .topic-card-title {
+  color: #c71585;
+}
+.topic-card-pink .topic-card-status {
+  color: #db7093;
+}
+.topic-card-pink:hover:not(:disabled) {
+  box-shadow: 0 7px 0 #ffa4b4;
+  border-color: #ff91a4;
+}
+
+/* Pastel Purple Card (Space) */
+.topic-card-purple {
+  background: #f3e8ff;
+  border-color: #d8b4fe;
+  box-shadow: 0 5px 0 #c084fc;
+}
+.topic-card-purple .topic-card-title {
+  color: #7e22ce;
+}
+.topic-card-purple .topic-card-status {
+  color: #a855f7;
+}
+.topic-card-purple:hover:not(:disabled) {
+  box-shadow: 0 7px 0 #c084fc;
+  border-color: #a855f7;
+}
+
+/* Pastel Yellow Card (Weather) */
+.topic-card-yellow {
+  background: #fefce8;
+  border-color: #fef08a;
+  box-shadow: 0 5px 0 #fde047;
+}
+.topic-card-yellow .topic-card-title {
+  color: #a16207;
+}
+.topic-card-yellow .topic-card-status {
+  color: #ca8a04;
+}
+.topic-card-yellow:hover:not(:disabled) {
+  box-shadow: 0 7px 0 #fde047;
+  border-color: #eab308;
+}
+
+/* Pastel Green Card (Plants) */
+.topic-card-green {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  box-shadow: 0 5px 0 #86efac;
+}
+.topic-card-green .topic-card-title {
+  color: #15803d;
+}
+.topic-card-green .topic-card-status {
+  color: #16a34a;
+}
+.topic-card-green:hover:not(:disabled) {
+  box-shadow: 0 7px 0 #86efac;
+  border-color: #4ade80;
+}

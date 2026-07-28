@@ -1,0 +1,252 @@
+.onboarding-screen {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #ffffff;
+}
+
+.onboarding-card {
+  background: #ffffff;
+  border-radius: 36px;
+  box-shadow: none;
+  width: 100%;
+  max-width: 400px;
+  height: 680px;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  animation: onboarding-pop 350ms var(--ease-bounce);
+}
+
+@keyframes onboarding-pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Top Header Bar */
+.onboarding-top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 10px 0;
+  z-index: 10;
+}
+
+.onboarding-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headspace-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: all 250ms ease;
+  cursor: pointer;
+}
+
+.headspace-dot-active {
+  width: 10px;
+  height: 10px;
+  background: #1e293b;
+}
+
+.onboarding-skip-link {
+  background: transparent;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  padding: 4px 0;
+  transition: color 150ms ease;
+}
+
+.onboarding-skip-link:hover {
+  color: #0f172a;
+}
+
+/* Top 45% Content Area (Left-aligned typography with 0 horizontal padding) */
+.onboarding-top-content {
+  padding: 8px 0 20px 0;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.headspace-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #1e293b;
+  margin: 0 0 12px 0;
+  padding: 0;
+  letter-spacing: -0.5px;
+}
+
+.headspace-subtitle {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.5;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Bottom 55% Curved Dome Horizon Stage */
+.headspace-dome-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 445px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+
+
+
+
+
+/* Main Base Stage */
+.headspace-dome {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 24px 0;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+.onboarding-theme-1 .headspace-dome,
+.onboarding-theme-2 .headspace-dome {
+  background: transparent;
+}
+
+/* Mascot Video Stage (Full Width of Phone Screen) */
+.dome-mascot-wrapper {
+  width: calc(100% + 48px);
+  margin-left: -24px;
+  margin-right: -24px;
+  flex: 1;
+  min-height: 374px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: -10px;
+  margin-bottom: 16px;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.dome-mascot-video {
+  width: 100%;
+  height: 100%;
+  max-height: 608px;
+  object-fit: cover;
+  transform: scale(1.75);
+  transform-origin: center center;
+  mix-blend-mode: multiply;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.mascot-flipped {
+  transform: scaleX(-1) scale(1.75);
+}
+
+/* 3D Green Action Button */
+.headspace-action-btn {
+  width: 100%;
+  background: var(--color-green);
+  box-shadow: 0 5px 0 var(--color-green-dark);
+  border: none;
+  border-radius: var(--radius-btn);
+  min-height: 56px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 100ms var(--ease-bounce), box-shadow 100ms var(--ease-bounce);
+}
+
+.headspace-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.headspace-action-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--color-green-dark);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+  .onboarding-screen {
+    padding: 0;
+  }
+
+  .onboarding-card {
+    height: 100svh;
+    max-height: none;
+    border-radius: 0;
+    padding: 16px 0;
+  }
+
+  .headspace-title {
+    font-size: 36px;
+  }
+
+  .headspace-subtitle {
+    font-size: 14px;
+  }
+
+  .dome-mascot-wrapper {
+    width: calc(100% + 32px);
+    margin-left: -16px;
+    margin-right: -16px;
+    min-height: 328px;
+  }
+
+  .dome-mascot-video {
+    max-height: 374px;
+  }
+
+  .headspace-action-btn {
+    padding: 14px 16px;
+    font-size: 20px;
+  }
+}

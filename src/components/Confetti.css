@@ -1,0 +1,39 @@
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10%;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  animation: confetti-fall 800ms ease-out forwards;
+}
+
+.confetti-green {
+  background: var(--color-green);
+}
+.confetti-blue {
+  background: var(--color-blue);
+}
+.confetti-gold {
+  background: var(--color-gold);
+}
+.confetti-coral {
+  background: var(--color-coral);
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(320px) rotate(280deg);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,336 @@
+.question-screen {
+  padding: var(--space-4) var(--space-3) var(--space-4) var(--space-3);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.question-close {
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--color-grey);
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.question-progress-track {
+  flex: 1;
+  height: 16px;
+  background: var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.question-progress-fill {
+  height: 100%;
+  background: var(--color-green);
+  border-radius: 10px;
+  transition: width 250ms var(--ease-bounce);
+}
+
+/* Mascot + Thinking Bubble Stage */
+.question-mascot-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+  gap: 12px;
+}
+
+.question-mascot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Thought Trail & Cloud Bubble */
+.thinking-bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  animation: float-bubble 3s ease-in-out infinite alternate;
+}
+
+@keyframes float-bubble {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-8px);
+  }
+}
+
+.thought-circle {
+  position: absolute;
+  background: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.thought-circle-small {
+  width: 12px;
+  height: 12px;
+  left: -18px;
+  bottom: 6px;
+}
+
+.thought-circle-medium {
+  width: 18px;
+  height: 18px;
+  left: -8px;
+  bottom: 16px;
+}
+
+.thinking-bubble-cloud {
+  background: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: 24px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.thinking-text {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+
+.thinking-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.animated-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  animation: pulse-dot 1.4s ease-in-out infinite both;
+}
+
+.animated-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+.animated-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.animated-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.question-topic-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-grey);
+  margin-bottom: var(--space-1);
+}
+
+.question-text {
+  font-size: 24px;
+  font-family: var(--font-display);
+  line-height: 1.25;
+  color: var(--color-charcoal);
+  margin-bottom: var(--space-4);
+}
+
+.question-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.question-option {
+  background: var(--color-white);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px 16px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-charcoal);
+
+  box-shadow: 0 6px 0 var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2);
+  min-height: 252px;
+  transition: transform 100ms var(--ease-bounce), box-shadow 100ms var(--ease-bounce), background-color 150ms ease, border-color 150ms ease;
+}
+
+.question-option-image,
+.question-option.option-selected .question-option-image,
+.question-option.option-correct .question-option-image,
+.question-option.option-wrong .question-option-image {
+  width: 135px;
+  height: 135px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  filter: none;
+}
+
+.question-option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--color-green);
+  box-shadow: 0 6px 0 var(--color-green-dark);
+}
+
+.question-option:active:not(:disabled) {
+  transform: translateY(2px);
+  border-color: var(--color-green);
+  box-shadow: 0 2px 0 var(--color-green-dark);
+}
+
+.question-option.option-selected {
+  background: #eefbe0;
+  border-color: var(--color-green);
+  box-shadow: 0 4px 0 var(--color-green-dark);
+}
+
+.question-option.option-correct {
+  background: #eefbe0;
+  border-color: var(--color-green);
+  color: var(--color-green-dark);
+  box-shadow: 0 4px 0 var(--color-green-dark);
+}
+
+.question-option.option-wrong {
+  background: #fff2e0;
+  border-color: var(--color-coral);
+  color: var(--color-coral-dark);
+  box-shadow: 0 4px 0 var(--color-coral-dark);
+}
+
+.question-option.option-muted {
+  opacity: 0.5;
+}
+
+.question-option.option-eliminated {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.question-hint-btn {
+  align-self: center;
+  background: transparent;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-grey);
+  margin-bottom: var(--space-2);
+}
+
+.question-confirm-btn {
+  margin-top: auto;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-btn);
+  min-height: 60px;
+  padding: 0 var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  background: var(--color-green);
+  box-shadow: 0 5px 0 var(--color-green-dark);
+  transition: transform 100ms var(--ease-bounce), box-shadow 100ms var(--ease-bounce);
+}
+
+.question-confirm-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--color-green-dark);
+}
+
+.question-confirm-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 480px) {
+  .question-screen {
+    padding: 16px;
+  }
+
+  .question-mascot-container {
+    margin-top: var(--space-1);
+    margin-bottom: var(--space-2);
+    transform: scale(0.88);
+  }
+
+  .question-text {
+    font-size: 24px;
+    margin-bottom: var(--space-2);
+  }
+
+  .question-options {
+    gap: 10px;
+    margin-bottom: var(--space-2);
+  }
+
+  .question-option {
+    min-height: 195px;
+    padding: 16px 12px;
+    font-size: 20px;
+  }
+
+  .question-option-image {
+    width: 105px;
+    height: 105px;
+  }
+
+  .question-confirm-btn {
+    min-height: 52px;
+    font-size: 20px;
+  }
+}
