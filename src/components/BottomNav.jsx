@@ -24,7 +24,7 @@ export default function BottomNav({ active = 'home', onHome, onQuickPlay, badgeC
       <button type="button" className="bottom-nav-icon-btn" aria-label="Streak">
         <img src={navFire3D} alt="Streak" className="bottom-nav-3d-icon" />
       </button>
-
+n    
       <button type="button" className="bottom-nav-icon-btn" aria-label="Chat">
         <img src={navChat3D} alt="Chat" className="bottom-nav-3d-icon" />
       </button>
