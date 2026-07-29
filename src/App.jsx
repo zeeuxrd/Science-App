@@ -11,7 +11,6 @@ function App() {
   const {
     state,
     finishOnboarding,
-    showOnboarding,
     startQuiz,
     answer,
     nextQuestion,

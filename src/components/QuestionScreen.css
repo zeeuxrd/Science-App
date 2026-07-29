@@ -36,7 +36,7 @@
 
 .question-progress-fill {
   height: 100%;
-  background: var(--color-green);
+  background: #ff2b85;
   border-radius: 10px;
   transition: width 250ms var(--ease-bounce);
 }
@@ -125,7 +125,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-blue);
+  background: #ff2b85;
   animation: pulse-dot 1.4s ease-in-out infinite both;
 }
 
@@ -177,7 +177,7 @@
 
 .question-option {
   background: var(--color-white);
-  border: 3px solid var(--color-border);
+  border: 3.5px solid var(--color-border);
   border-radius: var(--radius-card);
   padding: 20px 16px;
   font-family: var(--font-display);
@@ -213,27 +213,28 @@
 
 .question-option:hover:not(:disabled) {
   transform: translateY(-2px);
-  border-color: var(--color-green);
-  box-shadow: 0 6px 0 var(--color-green-dark);
+  border-color: #ff2b85;
+  box-shadow: 0 6px 0 #e02472;
 }
 
 .question-option:active:not(:disabled) {
   transform: translateY(2px);
-  border-color: var(--color-green);
-  box-shadow: 0 2px 0 var(--color-green-dark);
+  border-color: #ff2b85;
+  box-shadow: 0 2px 0 #e02472;
 }
 
+/* ── Selected Quiz Card: Pastel Pink background with thick pink outline ── */
 .question-option.option-selected {
-  background: #eefbe0;
-  border-color: var(--color-green);
-  box-shadow: 0 4px 0 var(--color-green-dark);
+  background: #ffe4ef; /* Pastel pink background fill */
+  border-color: #ff2b85; /* Thick pink outline */
+  box-shadow: 0 4px 0 #e02472;
 }
 
 .question-option.option-correct {
-  background: #eefbe0;
-  border-color: var(--color-green);
-  color: var(--color-green-dark);
-  box-shadow: 0 4px 0 var(--color-green-dark);
+  background: #ffe4ef; /* Pastel pink background fill */
+  border-color: #ff2b85; /* Thick pink outline */
+  color: #c2185b;
+  box-shadow: 0 4px 0 #e02472;
 }
 
 .question-option.option-wrong {
@@ -266,33 +267,40 @@
   margin-bottom: var(--space-2);
 }
 
+/* ── Unified Purple Continue Action Button ── */
 .question-confirm-btn {
   margin-top: auto;
   width: 100%;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 18px;
-  color: var(--color-white);
-  border: none;
-  border-radius: var(--radius-btn);
-  min-height: 60px;
+  font-family: 'Fredoka', var(--font-display, sans-serif);
+  font-weight: 800;
+  font-size: 20px;
+  color: #ffffff;
+  border: 2px solid #672eee;
+  border-radius: 22px;
+  min-height: 58px;
   padding: 0 var(--space-3);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  background: var(--color-green);
-  box-shadow: 0 5px 0 var(--color-green-dark);
-  transition: transform 100ms var(--ease-bounce), box-shadow 100ms var(--ease-bounce);
+  background: #672eee;
+  box-shadow: 0 5px 0 #4a1bb8;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.question-confirm-btn:hover:not(:disabled) {
+  background: #5d26da;
+  transform: translateY(-1px);
 }
 
 .question-confirm-btn:active:not(:disabled) {
   transform: translateY(4px);
-  box-shadow: 0 1px 0 var(--color-green-dark);
+  box-shadow: 0 1px 0 #4a1bb8;
 }
 
 .question-confirm-btn:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -331,6 +339,7 @@
 
   .question-confirm-btn {
     min-height: 52px;
-    font-size: 20px;
+    font-size: 18px;
+    border-radius: 18px;
   }
 }
